@@ -7,7 +7,7 @@
     --winter-line: #d7dfd1;
     --winter-paper: #fbfaf5;
     --brass: #e7cc92;
-    background: radial-gradient(ellipse at 70% 8%, #e6eee0 0, transparent 42rem), #f1f3eb;
+    background: radial-gradient(ellipse at 70% 8%, #e6eee0 0, transparent 42rem), #f1f3eb !important;
 }
 .seasonal .header {
     --strand-height: clamp(36px, 3.65vw, 52px);
@@ -26,16 +26,16 @@
     inset: 0 0 auto;
     height: var(--strand-height);
     pointer-events: none;
-    background: url("fir-lights.svg") center top / auto 100% repeat-x;
+    background: url("fir-lights.webp") center top / auto 100% repeat-x;
 }
 .winter-lights::before, .winter-lights::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: url("candlelight.svg?v=2") center top / auto 100% repeat-x;
+    background: url("candlelight.webp") center top / auto 100% repeat-x;
     opacity: .8;
 }
-.winter-lights::after { background-image: url("candlelight-alt.svg"); }
+.winter-lights::after { background-image: url("candlelight-alt.webp"); }
 @media (prefers-reduced-motion: no-preference) {
     .winter-lights::before, .winter-lights::after {
         animation: winter-glow 3.6s ease-in-out infinite alternate;
@@ -45,6 +45,16 @@
 @keyframes winter-glow {
     from { opacity: .42; }
     to { opacity: 1; }
+}
+.seasonal .winter-hero, .seasonal .winter-hero:hover {
+    transform: none !important;
+    transition: none !important;
+    box-shadow: 0 12px 28px -6px #1b4d3e0f !important;
+}
+.seasonal .winter-hero .image-badges .badge {
+    animation: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
 }
 .seasonal .winter-hero {
     position: relative; isolation: isolate;
