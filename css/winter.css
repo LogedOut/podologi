@@ -17,15 +17,30 @@
     border-bottom-color: #dbdcca !important;
     box-shadow: 0 5px 22px #16392d0c !important;
 }
-.seasonal .header::before {
-    content: "";
+.seasonal .winter-lights {
     position: absolute;
     inset: 0 0 auto;
     height: var(--strand-height);
     pointer-events: none;
-    background: url("candlelight.svg") center top / auto 100% repeat-x,
-                url("fir-lights.svg") center top / auto 100% repeat-x;
-    filter: drop-shadow(0 2px 2px #362c1c26);
+    background: url("fir-lights.svg") center top / auto 100% repeat-x;
+}
+.winter-lights::before, .winter-lights::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("candlelight.svg?v=2") center top / auto 100% repeat-x;
+    opacity: .8;
+}
+.winter-lights::after { background-image: url("candlelight-alt.svg"); }
+@media (prefers-reduced-motion: no-preference) {
+    .winter-lights::before, .winter-lights::after {
+        animation: winter-glow 3.6s ease-in-out infinite alternate;
+    }
+    .winter-lights::after { animation-delay: -2.8s; }
+}
+@keyframes winter-glow {
+    from { opacity: .42; }
+    to { opacity: 1; }
 }
 .seasonal .winter-hero {
     position: relative; isolation: isolate;
