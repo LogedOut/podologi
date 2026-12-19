@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
@@ -10,8 +10,9 @@
     <!-- Open Graph (для красивого отображения ссылки в Telegram, WhatsApp, соцсетях) -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Подолог на Красной Пресне | Кабинет здоровья стопы">
-    <meta property="og:description" content="Безопасное и безболезненное решение подологических проблем в Москве. Опыт более 5 лет, стерильность 100%.">
+    <meta property="og:description" content="Уход за стопами и ногтями на Красной Пресне в Москве. Услуги, цены и запись на приём. Работаем ежедневно с 09:00 до 19:00.">
     <meta property="og:image" content="doctor.jpg">
+    <meta property="og:image:alt" content="Подолог на Красной Пресне">
     <meta property="og:locale" content="ru_RU">
 
     <!-- Schema.org Microdata (для поисковиков Яндекс и Google) -->
@@ -28,7 +29,7 @@
         "addressLocality": "Москва",
         "addressCountry": "RU"
       },
-      "priceRange": "1000₽ - 6000₽",
+      "priceRange": "500₽ – 8000₽",
       "openingHoursSpecification": [
         {
           "@type": "OpeningHoursSpecification",
@@ -40,14 +41,17 @@
     }
     </script>
 
-    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/style.css?v=9">
+    <noscript><style>.search-container,.callback-button{display:none!important}</style></noscript>
+    <link rel="stylesheet" href="css/winter.css?v=10">
+    <script defer src="js/winter.js?v=5"></script>
 </head>
-<body>
+<body class="seasonal">
     <a href="#main-content" class="skip-link">Перейти к основному контенту</a>
     <header class="header">
         <div class="logo-section">
@@ -60,12 +64,16 @@
                     <div class="brand-subtitle">Центр здоровья и эстетики стопы</div>
                 </div>
             </a>
-            <div class="search-container">
-                <input type="text" class="search-input" placeholder="Поиск услуг...">
-                <button class="search-button" aria-label="Искать">
-                    <i class="fas fa-search"></i>
+            <form class="search-container" role="search" aria-label="Поиск по услугам">
+                <input type="search" class="search-input" placeholder="Поиск услуг…" aria-label="Найти услугу или цену" aria-controls="service-results" autocomplete="off" maxlength="120">
+                <button type="submit" class="search-button" aria-label="Искать">
+                    <svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg>
                 </button>
-            </div>
+                <div id="service-results" hidden>
+                    <p role="status" aria-atomic="true"></p>
+                    <div class="service-matches"></div>
+                </div>
+            </form>
         </div>
         <div class="header-right">
             <div class="header-info">
@@ -86,7 +94,7 @@
                         <i class="fas fa-comment-dots"></i>
                         Обратный звонок
                     </button>
-                    <a href="https://n1239652.yclients.com/" target="_blank" class="appointment-button" title="Записаться на приём">
+                    <a href="https://dikidi.ru/2002534" target="_blank" class="appointment-button" title="Записаться на приём">
                         <i class="fas fa-calendar-check"></i>
                         Онлайн-запись
                     </a>
@@ -97,8 +105,19 @@
 
     <main class="container" id="main-content">
         <!-- Главный блок врача -->
-        <section class="block main-block">
-            <h1 class="section-title">Кабинет профессиональной подологии</h1>
+        <section class="block main-block winter-hero">
+            <div class="winter-banner">
+                <img class="winter-ornament" src="css/festive-bough.svg" width="466" height="340" alt="" aria-hidden="true">
+                <div class="winter-banner-copy">
+                    <p class="winter-kicker"><span aria-hidden="true">✦</span> С Новым годом!</p>
+                    <h1 class="section-title">Кабинет профессиональной подологии</h1>
+                    <p class="winter-intro">На Красной Пресне</p>
+                    <div class="winter-actions">
+                        <a class="appointment-button inline-booking" href="https://dikidi.ru/2002534" target="_blank" rel="noopener noreferrer">Записаться онлайн</a>
+                        <a class="winter-price-link" href="#price">Посмотреть цены <span aria-hidden="true">↓</span></a>
+                    </div>
+                </div>
+            </div>
             <div class="block-content">
                 <div class="image-side">
                     <img src="doctor.jpg" alt="Профессиональный подолог в Москве" class="doctor-image" fetchpriority="high">
@@ -121,14 +140,14 @@
                         Мы предоставляем экспертные подологические услуги медицинского уровня, помогая избавиться от боли, дискомфорта и вернуть стопам здоровый и ухоженный вид.
                     </p>
                     <p class="block-description emphasis">
-                        Применяем щадящие современные методики безболезненной обработки, сертифицированное немецкое оборудование и 100% стерильный инструмент по стандартам СанПиН.
+                        Работаем на немецком оборудовании. Стерильный пакет с инструментами вскрываем при вас.
                     </p>
                     <div class="services-section">
                         <p class="block-description"><strong>Основные направления помощи:</strong></p>
                         <ul class="services-list">
                             <li><i class="fas fa-check-circle"></i>Лечение и профилактика вросших ногтей</li>
                             <li><i class="fas fa-check-circle"></i>Комплексный подологический уход за стопой</li>
-                            <li><i class="fas fa-check-circle"></i>Безболезненное удаление стержневых мозолей</li>
+                            <li><i class="fas fa-check-circle"></i>Обработка стержневых мозолей</li>
                             <li><i class="fas fa-check-circle"></i>Установка титановой нити и коррекционных систем</li>
                             <li><i class="fas fa-check-circle"></i>Обработка трещин, онихогрифоза и диабетической стопы</li>
                         </ul>
@@ -136,11 +155,11 @@
                     <div class="features">
                         <div class="feature">
                             <i class="fas fa-shield-halved"></i>
-                            <span>Стерильность 100%</span>
+                            <span>Стерильные инструменты</span>
                         </div>
                         <div class="feature">
                             <i class="fas fa-feather-pointed"></i>
-                            <span>Без боли</span>
+                            <span>Бережный уход</span>
                         </div>
                         <div class="feature">
                             <i class="fas fa-heart-pulse"></i>
@@ -158,16 +177,16 @@
                 <!-- Карточка 1 -->
                 <div class="news-card">
                     <div class="news-media">
-                        <video src="procedure_loop.mp4" autoplay loop muted playsinline disablepictureinpicture preload="auto"></video>
+                        <video src="procedure_loop.mp4" controls muted playsinline preload="none" poster="procedure-poster.webp" aria-label="Аппаратная подологическая зачистка"><a href="procedure_loop.mp4">Открыть видео</a></video>
                     </div>
                     <div class="news-info">
                         <span class="news-badge"><i class="fas fa-sparkles"></i> Аппаратный уход</span>
                         <h3>Аппаратная подологическая зачистка</h3>
                         <p>
-                            Бережная и нетравматичная обработка утолщенных и пораженных ногтевых пластин. Процедура абсолютно безболезненна и возвращает стопам здоровый и аккуратный вид.
+                            Специалист бережно обрабатывает утолщённые ногтевые пластины с помощью аппарата.
                         </p>
                         <ul class="news-features">
-                            <li><i class="fas fa-check-circle"></i> Безболезненное удаление утолщений</li>
+                            <li><i class="fas fa-check-circle"></i> Обработка утолщений</li>
                             <li><i class="fas fa-check-circle"></i> Немецкие стерильные фрезы</li>
                         </ul>
                     </div>
@@ -176,17 +195,17 @@
                 <!-- Карточка 2 -->
                 <div class="news-card">
                     <div class="news-media">
-                        <video src="titanium_loop.mp4" autoplay loop muted playsinline disablepictureinpicture preload="auto"></video>
+                        <video src="titanium_loop.mp4" controls muted playsinline preload="none" poster="titanium-poster.webp" aria-label="Коррекция ногтя титановой нитью"><a href="titanium_loop.mp4">Открыть видео</a></video>
                     </div>
                     <div class="news-info">
                         <span class="news-badge"><i class="fas fa-shield-halved"></i> Ортониксия</span>
                         <h3>Коррекция ногтя титановой нитью</h3>
                         <p>
-                            Современный метод исправления деформированного или вросшего ногтя без хирургического вмешательства. Нить бережно приподнимает края ногтя, мгновенно снимая боль при ходьбе.
+                            Титановая нить приподнимает края вросшего или деформированного ногтя.
                         </p>
                         <ul class="news-features">
-                            <li><i class="fas fa-check-circle"></i> Мгновенное снятие давления и боли</li>
-                            <li><i class="fas fa-check-circle"></i> Без боли и без хирургии</li>
+                            <li><i class="fas fa-check-circle"></i> Коррекция формы ногтя</li>
+                            <li><i class="fas fa-check-circle"></i> Без хирургического вмешательства</li>
                         </ul>
                     </div>
                 </div>
@@ -200,120 +219,273 @@
             <h2 class="section-title">Результаты наших пациентов (До и После)</h2>
             <div class="portfolio-grid">
                 <div class="portfolio-item">
-                    <img src="photos/111d2e42-825c-429b-b144-fd0d7da039a6.jpg" alt="Пример работы подолога - фото до и после" class="portfolio-image" loading="lazy" decoding="async">
+                    <img src="photos/111d2e42-825c-429b-b144-fd0d7da039a6.jpg" alt="До и после работы подолога: пример 1 из 9" width="750" height="1334" class="portfolio-image" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item">
-                    <img src="photos/340aeef0-a043-4955-9da2-212c8fcbafbf.jpg" alt="Пример работы подолога - фото до и после" class="portfolio-image" loading="lazy" decoding="async">
+                    <img src="photos/340aeef0-a043-4955-9da2-212c8fcbafbf.jpg" alt="До и после работы подолога: пример 2 из 9" width="750" height="1334" class="portfolio-image" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item">
-                    <img src="photos/8abaa5a1-d035-4a8b-b85b-6bb51fc14e3f.jpg" alt="Пример работы подолога - фото до и после" class="portfolio-image" loading="lazy" decoding="async">
+                    <img src="photos/8abaa5a1-d035-4a8b-b85b-6bb51fc14e3f.jpg" alt="До и после работы подолога: пример 3 из 9" width="750" height="1334" class="portfolio-image" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item">
-                    <img src="photos/9925b97a-d4c7-4101-b600-ff3b5c54395a.jpg" alt="Пример работы подолога - фото до и после" class="portfolio-image" loading="lazy" decoding="async">
+                    <img src="photos/9925b97a-d4c7-4101-b600-ff3b5c54395a.jpg" alt="До и после работы подолога: пример 4 из 9" width="750" height="1334" class="portfolio-image" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item">
-                    <img src="photos/a90a4ae1-8a65-4fb1-84ef-02ec2626acc1.jpg" alt="Пример работы подолога - фото до и после" class="portfolio-image" loading="lazy" decoding="async">
+                    <img src="photos/a90a4ae1-8a65-4fb1-84ef-02ec2626acc1.jpg" alt="До и после работы подолога: пример 5 из 9" width="750" height="1334" class="portfolio-image" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item">
-                    <img src="photos/b48202c2-70a6-419e-809b-85f2a54362d9.jpg" alt="Пример работы подолога - фото до и после" class="portfolio-image" loading="lazy" decoding="async">
+                    <img src="photos/b48202c2-70a6-419e-809b-85f2a54362d9.jpg" alt="До и после работы подолога: пример 6 из 9" width="750" height="1334" class="portfolio-image" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item">
-                    <img src="photos/bd8fe53d-506f-409a-bdea-4452d54db767.jpg" alt="Пример работы подолога - фото до и после" class="portfolio-image" loading="lazy" decoding="async">
+                    <img src="photos/bd8fe53d-506f-409a-bdea-4452d54db767.jpg" alt="До и после работы подолога: пример 7 из 9" width="750" height="1334" class="portfolio-image" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item">
-                    <img src="photos/c287fbd6-6037-4941-a66d-58bd100df01c.jpg" alt="Пример работы подолога - фото до и после" class="portfolio-image" loading="lazy" decoding="async">
+                    <img src="photos/c287fbd6-6037-4941-a66d-58bd100df01c.jpg" alt="До и после работы подолога: пример 8 из 9" width="750" height="1334" class="portfolio-image" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item">
-                    <img src="photos/eb0e7ca0-405b-416f-8743-c88976f69c67.jpg" alt="Пример работы подолога - фото до и после" class="portfolio-image" loading="lazy" decoding="async">
+                    <img src="photos/eb0e7ca0-405b-416f-8743-c88976f69c67.jpg" alt="До и после работы подолога: пример 9 из 9" width="750" height="1334" class="portfolio-image" loading="lazy" decoding="async">
                 </div>
             </div>
         </section>
 
         <!-- Прайс -->
-        <section class="block price-block">
-            <h2 class="section-title">Стоимость услуг</h2>
-            <ul class="price-list">
-                <li class="price-item">
-                    <div class="price-description">
-                        <div class="service-name">Консультация специалиста и осмотр</div>
-                        <div class="service-details">(без проведения процедур)</div>
-                    </div>
-                    <div class="price-amount">2 000 ₽</div>
-                </li>
-                <li class="price-item">
-                    <div class="price-description">
-                        <div class="service-name">Подологический педикюр 1-й категории</div>
-                        <div class="service-details">(Гигиенический педикюр здоровых стоп)</div>
-                    </div>
-                    <div class="price-amount">5 000 ₽</div>
-                </li>
-                <li class="price-item">
-                    <div class="price-description">
-                        <div class="service-name">Подологический педикюр 2-й категории</div>
-                        <div class="service-details">(Обработка омозолелостей, трещин, утолщенных ногтей)</div>
-                    </div>
-                    <div class="price-amount">5 500 ₽</div>
-                </li>
-                <li class="price-item">
-                    <div class="price-description">
-                        <div class="service-name">Подологический педикюр 3-й категории</div>
-                        <div class="service-details">(Гигиеническая обработка диабетической стопы, онихогрифоз, тотальный онихомикоз, грибковое поражение стопы)</div>
-                    </div>
-                    <div class="price-amount">6 000 ₽</div>
-                </li>
-                <li class="price-item">
-                    <div class="price-description">
-                        <div class="service-name">Обработка одного ногтя</div>
-                        <div class="service-details">(грибковое поражение, синегнойка, онихогрифоз...)</div>
-                    </div>
-                    <div class="price-amount">3 000 ₽</div>
-                </li>
-                <li class="price-item">
-                    <div class="price-description">
-                        <div class="service-name">Обработка стержневой мозоли</div>
-                    </div>
-                    <div class="price-amount">от 1 000 до 5 000 ₽</div>
-                </li>
-                <li class="price-item">
-                    <div class="price-description">
-                        <div class="service-name">Установка коррекционной системы</div>
-                    </div>
-                    <div class="price-amount">4 500 ₽</div>
-                </li>
-                <li class="price-item">
-                    <div class="price-description">
-                        <div class="service-name">Удаление сегмента вросшего ногтя, обработка и перевязка</div>
-                    </div>
-                    <div class="price-amount">4 500 ₽</div>
-                </li>
-                <li class="price-item">
-                    <div class="price-description">
-                        <div class="service-name">Удаление мозолей и натоптышей</div>
-                    </div>
-                    <div class="price-amount">от 1 000 до 5 000 ₽</div>
-                </li>
-                <li class="price-item">
-                    <div class="price-description">
-                        <div class="service-name">Удаление бородавок азотной кислотой</div>
-                    </div>
-                    <div class="price-amount">от 1 000 ₽</div>
-                </li>
-                <li class="price-item">
-                    <div class="price-description">
-                        <div class="service-name">Протезирование ногтевой пластины</div>
-                    </div>
-                    <div class="price-amount">3 500 ₽</div>
-                </li>
-            </ul>
+        <section class="block price-block" id="price" aria-labelledby="price-title">
+            <div class="price-heading">
+                <div>
+                    <p class="winter-eyebrow">Прайс-лист</p>
+                    <h2 class="section-title" id="price-title">Стоимость услуг</h2>
+                    <p>Цены и продолжительность приёма по каждому виду услуг.</p>
+                </div>
+                <a class="appointment-button inline-booking" href="https://dikidi.ru/2002534" target="_blank" rel="noopener noreferrer"><i class="fas fa-calendar-check" aria-hidden="true"></i> Записаться онлайн</a>
+            </div>
+            <nav class="price-nav" aria-label="Разделы прайса">
+                <a href="#price-consult">Консультации</a>
+                <a href="#price-pedicure">Подологический педикюр</a>
+                <a href="#price-nails">Ногти и коррекция</a>
+                <a href="#price-foot">Обработка стопы и перевязки</a>
+            </nav>
+            <div class="price-groups">
+                <section class="price-group" id="price-consult" aria-labelledby="price-consult-title">
+                    <h3 id="price-consult-title"><span aria-hidden="true">01</span>Консультации</h3>
+                    <ul class="price-list">
+                        <li class="price-item">
+                            <div class="price-description">
+                                <div class="service-name">Первичная консультация</div>
+                            </div>
+                            <div class="price-meta">
+                                <div class="price-amount">3 000 ₽</div>
+                                <div class="price-time">30 мин.</div>
+                            </div>
+                        </li>
+                        <li class="price-item">
+                            <div class="price-description">
+                                <div class="service-name">Первичная консультация и осмотр</div>
+                                <div class="service-details">Для детей до 12 лет</div>
+                            </div>
+                            <div class="price-meta">
+                                <div class="price-amount">2 000 ₽</div>
+                                <div class="price-time">30 мин.</div>
+                            </div>
+                        </li>
+                    </ul>
+                </section>
+                <section class="price-group" id="price-pedicure" aria-labelledby="price-pedicure-title">
+                    <h3 id="price-pedicure-title"><span aria-hidden="true">02</span>Подологический педикюр</h3>
+                    <ul class="price-list">
+                        <li class="price-item">
+                            <div class="price-description">
+                                <div class="service-name">Подологический педикюр 1-й категории</div>
+                                <div class="service-details">Гигиенический педикюр здоровых стоп</div>
+                            </div>
+                            <div class="price-meta">
+                                <div class="price-amount">6 000 ₽</div>
+                                <div class="price-time">1 ч</div>
+                            </div>
+                        </li>
+                        <li class="price-item">
+                            <div class="price-description">
+                                <div class="service-name">Подологический педикюр 2-й категории</div>
+                                <div class="service-details">Обработка омозолелостей, трещин и утолщённых ногтей</div>
+                            </div>
+                            <div class="price-meta">
+                                <div class="price-amount">7 000 ₽</div>
+                                <div class="price-time">1 ч</div>
+                            </div>
+                        </li>
+                        <li class="price-item">
+                            <div class="price-description">
+                                <div class="service-name">Подологический педикюр 3-й категории</div>
+                                <div class="service-details">Гигиеническая обработка диабетической стопы, онихогрифоз, тотальный онихомикоз и грибковое поражение стопы</div>
+                            </div>
+                            <div class="price-meta">
+                                <div class="price-amount">8 000 ₽</div>
+                                <div class="price-time">1 ч</div>
+                            </div>
+                        </li>
+                    </ul>
+                </section>
+                <section class="price-group" id="price-nails" aria-labelledby="price-nails-title">
+                    <h3 id="price-nails-title"><span aria-hidden="true">03</span>Ногти и коррекция</h3>
+                    <ul class="price-list">
+                        <li class="price-item">
+                            <div class="price-description">
+                                <div class="service-name">Снятие гель-лака</div>
+                            </div>
+                            <div class="price-meta">
+                                <div class="price-amount">500 ₽</div>
+                                <div class="price-time">5 мин.</div>
+                            </div>
+                        </li>
+                        <li class="price-item">
+                            <div class="price-description">
+                                <div class="service-name">Зачистка изменённой ногтевой пластины</div>
+                            </div>
+                            <div class="price-meta">
+                                <div class="price-amount">1 500 ₽</div>
+                                <div class="price-time">10 мин.</div>
+                            </div>
+                        </li>
+                        <li class="price-item">
+                            <div class="price-description">
+                                <div class="service-name">Зачистка изменённой ногтевой пластины</div>
+                            </div>
+                            <div class="price-meta">
+                                <div class="price-amount">от 2 000 ₽</div>
+                                <div class="price-time">20 мин.</div>
+                            </div>
+                        </li>
+                        <li class="price-item">
+                            <div class="price-description">
+                                <div class="service-name">Зачистка ногтевых пластин</div>
+                            </div>
+                            <div class="price-meta">
+                                <div class="price-amount">4 000 ₽</div>
+                                <div class="price-time">30 мин.</div>
+                            </div>
+                        </li>
+                        <li class="price-item">
+                            <div class="price-description">
+                                <div class="service-name">Протезирование ногтевой пластины</div>
+                            </div>
+                            <div class="price-meta">
+                                <div class="price-amount">4 500 ₽</div>
+                                <div class="price-time">20 мин.</div>
+                            </div>
+                        </li>
+                        <li class="price-item">
+                            <div class="price-description">
+                                <div class="service-name">Удаление сегмента вросшего ногтя, обработка и перевязка</div>
+                            </div>
+                            <div class="price-meta">
+                                <div class="price-amount">4 500 ₽</div>
+                                <div class="price-time">30 мин.</div>
+                            </div>
+                        </li>
+                        <li class="price-item">
+                            <div class="price-description">
+                                <div class="service-name">Установка коррекционной системы</div>
+                            </div>
+                            <div class="price-meta">
+                                <div class="price-amount">4 500 ₽</div>
+                                <div class="price-time">30 мин.</div>
+                            </div>
+                        </li>
+                        <li class="price-item">
+                            <div class="price-description">
+                                <div class="service-name">Обработка одного ногтя</div>
+                                <div class="service-details">Грибковое поражение, синегнойка, онихогрифоз</div>
+                            </div>
+                            <div class="price-meta">
+                                <div class="price-amount">3 000 ₽</div>
+                            </div>
+                        </li>
+                    </ul>
+                </section>
+                <section class="price-group" id="price-foot" aria-labelledby="price-foot-title">
+                    <h3 id="price-foot-title"><span aria-hidden="true">04</span>Обработка стопы и перевязки</h3>
+                    <ul class="price-list">
+                        <li class="price-item">
+                            <div class="price-description">
+                                <div class="service-name">Перевязка и тейпирование</div>
+                            </div>
+                            <div class="price-meta">
+                                <div class="price-amount">от 500 ₽</div>
+                                <div class="price-time">5 мин.</div>
+                            </div>
+                        </li>
+                        <li class="price-item">
+                            <div class="price-description">
+                                <div class="service-name">Обработка одной зоны</div>
+                            </div>
+                            <div class="price-meta">
+                                <div class="price-amount">2 000 ₽</div>
+                                <div class="price-time">10 мин.</div>
+                            </div>
+                        </li>
+                        <li class="price-item">
+                            <div class="price-description">
+                                <div class="service-name">Зачистка стопы</div>
+                            </div>
+                            <div class="price-meta">
+                                <div class="price-amount">3 000 ₽</div>
+                                <div class="price-time">20 мин.</div>
+                            </div>
+                        </li>
+                        <li class="price-item">
+                            <div class="price-description">
+                                <div class="service-name">Обработка глубоких трещин</div>
+                            </div>
+                            <div class="price-meta">
+                                <div class="price-amount">2 000 ₽</div>
+                                <div class="price-time">20 мин.</div>
+                            </div>
+                        </li>
+                        <li class="price-item">
+                            <div class="price-description">
+                                <div class="service-name">Обработка диабетической стопы</div>
+                            </div>
+                            <div class="price-meta">
+                                <div class="price-amount">8 000 ₽</div>
+                                <div class="price-time">1 ч</div>
+                            </div>
+                        </li>
+                        <li class="price-item">
+                            <div class="price-description">
+                                <div class="service-name">Удаление стержневой мозоли</div>
+                            </div>
+                            <div class="price-meta">
+                                <div class="price-amount">2 500 ₽</div>
+                                <div class="price-time">30 мин.</div>
+                            </div>
+                        </li>
+                        <li class="price-item">
+                            <div class="price-description">
+                                <div class="service-name">Удаление бородавок</div>
+                            </div>
+                            <div class="price-meta">
+                                <div class="price-amount">2 000 ₽</div>
+                                <div class="price-time">20 мин.</div>
+                            </div>
+                        </li>
+                        <li class="price-item">
+                            <div class="price-description">
+                                <div class="service-name">Удаление мозолей и натоптышей</div>
+                            </div>
+                            <div class="price-meta">
+                                <div class="price-amount">от 1 000 до 5 000 ₽</div>
+                            </div>
+                        </li>
+                    </ul>
+                </section>
+            </div>
+            <div class="price-actions"><a class="appointment-button inline-booking" href="https://dikidi.ru/2002534" target="_blank" rel="noopener noreferrer"><i class="fas fa-calendar-check" aria-hidden="true"></i> Записаться онлайн</a></div>
         </section>
-
         <!-- Отзывы -->
         <section class="block reviews-block">
             <h2 class="section-title">Отзывы наших пациентов</h2>
             <div class="reviews-content">
                 <p class="reviews-description">
-                    Мы дорожим доверием каждого пациента и гордимся безупречной репутацией. 
-                    Ознакомьтесь с реальными оценками и отзывами на независимых картографических сервисах:
+                    Выберите площадку, чтобы посмотреть актуальные оценки, прочитать отзывы или рассказать о своём визите.
                 </p>
                 <div class="platform-cards">
                     <div class="platform-card yandex-card">
@@ -321,16 +493,11 @@
                             <h3>Яндекс Карты</h3>
                             <i class="fab fa-yandex"></i>
                         </div>
-                        <div class="rating">
-                            <i class="fas fa-star"></i>
-                            <span>4.6+ из 5.0</span>
-                        </div>
                         <div class="platform-content">
-                            <p>Подтвержденные отзывы клиентов с историей посещений</p>
                             <a href="https://yandex.com/maps/org/legko_shagat/118631166183/reviews/?ll=37.579342%2C55.758919&z=20.15" 
                                target="_blank" class="platform-action-btn">
                                 <i class="fas fa-external-link-alt"></i>
-                                Смотреть на Яндекс Картах
+                                Отзывы на Яндекс Картах
                             </a>
                         </div>
                     </div>
@@ -340,30 +507,13 @@
                             <h3>2ГИС</h3>
                             <i class="fas fa-map-location-dot"></i>
                         </div>
-                        <div class="rating">
-                            <i class="fas fa-star"></i>
-                            <span>5.0 из 5.0</span>
-                        </div>
                         <div class="platform-content">
-                            <p>Высший рейтинг и рекомендации пользователей в 2ГИС</p>
                             <a href="https://2gis.ru/moscow/inside/4504235282737136/firm/70000001079108300/tab/reviews?m=37.579017%2C55.758861%2F20" 
                                target="_blank" class="platform-action-btn">
                                 <i class="fas fa-external-link-alt"></i>
-                                Смотреть на 2ГИС
+                                Отзывы в 2ГИС
                             </a>
                         </div>
-                    </div>
-                </div>
-                <div class="reviews-stats">
-                    <div class="stat-item">
-                        <i class="fas fa-award"></i>
-                        <span class="stat-number">5.0</span>
-                        <span class="stat-label">Рейтинг в 2ГИС</span>
-                    </div>
-                    <div class="stat-item">
-                        <i class="fas fa-user-check"></i>
-                        <span class="stat-number">100%</span>
-                        <span class="stat-label">Довольных пациентов</span>
                     </div>
                 </div>
             </div>
@@ -388,7 +538,7 @@
                         <i class="fas fa-chevron-down faq-chevron"></i>
                     </summary>
                     <div class="faq-content">
-                        <p>Все манипуляции проводятся максимально бережно и атравматично с использованием профессионального подологического аппарата с водяным охлаждением. Большинство пациентов чувствуют облегчение и снятие боли непосредственно во время процедуры.</p>
+                        <p>Ощущения у каждого свои. Если вам некомфортно, сразу скажите об этом специалисту.</p>
                     </div>
                 </details>
                 <details class="faq-item">
@@ -475,16 +625,17 @@
                         </div>
                     </div>
 
-                    <div style="margin-top: auto; padding-top: 10px;">
+                    <div class="contact-actions">
+                        <a class="appointment-button inline-booking" href="https://dikidi.ru/2002534" target="_blank" rel="noopener noreferrer"><i class="fas fa-calendar-check" aria-hidden="true"></i> Записаться онлайн</a>
                         <a href="https://yandex.ru/maps/org/na_tsvetnom/118631166183/?ll=37.579120%2C55.758931&z=17" target="_blank" class="appointment-button" style="width: 100%; justify-content: center; box-sizing: border-box;">
                             <i class="fas fa-route"></i>
-                            Построить маршрут в Яндекс Картах
+                            Открыть в Яндекс Картах
                         </a>
                     </div>
                 </div>
 
                 <div class="map-container" style="width: 100%; max-width: 100%; overflow: hidden; position: relative; border-radius: 16px; box-sizing: border-box;">
-                    <iframe src="https://yandex.ru/map-widget/v1/?ll=37.579120%2C55.758931&z=17&pt=37.579120,55.758931,pm2rdm" style="position: relative; width: 100% !important; max-width: 100% !important; height: 100% !important; min-height: 260px; border: 0;" frameborder="0" allowfullscreen="true" loading="lazy"></iframe>
+                    <iframe title="Как добраться до кабинета подолога на Конюшковской, 28" src="https://yandex.ru/map-widget/v1/?ll=37.579120%2C55.758931&z=17&pt=37.579120,55.758931,pm2rdm" style="position: relative; width: 100% !important; max-width: 100% !important; height: 100% !important; min-height: 260px; border: 0;" frameborder="0" allowfullscreen="true" loading="lazy"></iframe>
                 </div>
             </div>
         </section>
@@ -510,35 +661,35 @@
     <a href="https://t.me/Podologkrasnbot" target="_blank" class="widget-main-btn telegram-direct-btn" id="telegramWidgetBtn" aria-label="Написать в Telegram" title="Написать в Telegram">
         <i class="fab fa-telegram-plane"></i>
     </a>
-    <div id="callbackModal" class="modal">
+    <div id="callbackModal" role="dialog" aria-modal="true" aria-labelledby="callbackTitle" class="modal">
         <div class="modal-content callback-modal-card">
             <button class="modal-close-btn" id="modalCloseBtn" type="button" aria-label="Закрыть окно">
-                <i class="fas fa-times"></i>
+                <span aria-hidden="true">×</span>
             </button>
             
             <div class="modal-header">
                 <div class="modal-badge-icon">
                     <i class="fas fa-phone-volume"></i>
                 </div>
-                <h3>Заказать обратный звонок</h3>
-                <p class="modal-subtitle">Оставьте контакты — специалист перезвонит вам в течение 10–15 минут для консультации</p>
+                <h3 id="callbackTitle">Заказать обратный звонок</h3>
+                <p class="modal-subtitle">Оставьте имя и телефон. Перезвоним в часы работы кабинета: с 09:00 до 19:00 по Москве.</p>
             </div>
             
             <form class="callback-form" id="callbackForm" data-worker-url="https://kasp.podolog-presnya.workers.dev" novalidate>
                 <div class="form-group input-with-icon" id="nameGroup">
                     <i class="fas fa-user input-icon"></i>
-                    <input type="text" id="name" required placeholder="Ваше имя" autocomplete="name" aria-describedby="nameError">
+                    <input type="text" id="name" aria-label="Ваше имя" required placeholder="Ваше имя" autocomplete="name" aria-describedby="nameError">
                     <div class="field-error-text" id="nameError" aria-live="polite"></div>
                 </div>
                 <div class="form-group input-with-icon" id="phoneGroup">
                     <i class="fas fa-phone-alt input-icon"></i>
-                    <input type="tel" id="phone" required placeholder="+7 (___) ___-__-__" autocomplete="tel" aria-describedby="phoneError">
+                    <input type="tel" id="phone" aria-label="Номер телефона" inputmode="tel" required placeholder="+7 (___) ___-__-__" autocomplete="tel" aria-describedby="phoneError">
                     <div class="field-error-text" id="phoneError" aria-live="polite"></div>
                 </div>
                 
                 <div class="form-privacy-agreement" id="consentGroup">
                     <label class="privacy-checkbox-label">
-                        <input type="checkbox" id="privacyConsent" checked required aria-describedby="consentError">
+                        <input type="checkbox" id="privacyConsent" autocomplete="off" required aria-describedby="consentError">
                         <span class="checkbox-custom"></span>
                         <span class="privacy-text">
                             Я соглашаюсь на обработку персональных данных в соответствии с <a href="privacy.html" target="_blank" rel="noopener">Политикой конфиденциальности</a> (152-ФЗ)
@@ -547,7 +698,7 @@
                     <div class="field-error-text" id="consentError" aria-live="polite"></div>
                 </div>
 
-                <div class="form-status-alert" id="formStatus" aria-live="polite" style="display: none;"></div>
+                <div class="form-status-alert" id="formStatus" role="alert" tabindex="-1" aria-live="polite" style="display: none;"></div>
                 
                 <button type="submit" class="submit-button" id="callbackSubmitBtn">
                     <span>Отправить заявку</span>
@@ -555,12 +706,12 @@
                 </button>
             </form>
 
-            <div class="modal-success-state" id="modalSuccessState" style="display: none;">
+            <div class="modal-success-state" id="modalSuccessState" role="status" style="display: none;">
                 <div class="success-icon-circle">
                     <i class="fas fa-check"></i>
                 </div>
-                <h4>Заявка успешно принята!</h4>
-                <p>Спасибо! Мы уже получили ваше обращение и перезвоним вам в ближайшее время.</p>
+                <h4>Заявка отправлена</h4>
+                <p>Спасибо! Перезвоним с 09:00 до 19:00 по Москве. Если хотите записаться, подберём время приёма.</p>
                 <button type="button" class="success-close-btn" id="successCloseBtn">Отлично</button>
             </div>
         </div>
@@ -570,14 +721,18 @@
         <!-- Модальное окно просмотра фотографий (Lightbox) -->
     <div id="imageModal" class="lightbox-modal" role="dialog" aria-modal="true" aria-label="Увеличенное фото работы подолога">
         <button class="lightbox-close-btn" id="lightboxCloseBtn" type="button" aria-label="Закрыть фото">
-            <i class="fas fa-times"></i>
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
         </button>
         <div class="lightbox-content-wrap">
-            <img class="lightbox-image" id="modalImage" src="" alt="Увеличенное фото">
+            <img class="lightbox-image" id="modalImage" alt="Увеличенное фото">
         </div>
     </div>
 
-    <script src="js/main.js?v=3"></script>
+    <button class="winter-toggle" type="button" aria-pressed="false" hidden>
+        <span aria-hidden="true">❄</span><span>Снег</span>
+    </button>
+    <div class="winter-snow" aria-hidden="true"></div>
+    <script src="js/main.js?v=4"></script>
     </body>
 </html>
 

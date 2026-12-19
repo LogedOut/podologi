@@ -3,65 +3,29 @@
 document.addEventListener('DOMContentLoaded', function() {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // === 1. ПЛАВНОЕ ПОЯВЛЕНИЕ БЛОКОВ ПРИ СКРОЛЛЕ (Intersection Observer) ===
-    const blocks = document.querySelectorAll('.block');
-    if (blocks.length > 0) {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('revealed');
-                }
-            });
-        }, {
-            threshold: 0.05,
-            rootMargin: '100px 0px 50px 0px'
-        });
-
-        blocks.forEach(block => observer.observe(block));
+    // Секции всегда доступны, наблюдатель лишь включает анимацию.
+    if (!reducedMotion && typeof window.IntersectionObserver === 'function') {
+        const reveal = new IntersectionObserver(entries => {
+            for (const entry of entries) {
+                if (!entry.isIntersecting) continue;
+                entry.target.classList.add('revealed');
+                reveal.unobserve(entry.target);
+            }
+        }, { rootMargin: '0px 0px 50px' });
+        document.querySelectorAll('.block:not(.main-block)').forEach(el => reveal.observe(el));
     }
 
-    // === 2. АНИМИРОВАННЫЙ СЧЁТЧИК ЦИФР В ОТЗЫВАХ ===
-    let countersAnimated = false;
-    const statsSection = document.querySelector('.reviews-stats');
-    if (statsSection) {
-        const statsObserver = new IntersectionObserver((entries) => {
-            if (entries[0].isIntersecting && !countersAnimated) {
-                countersAnimated = true;
-                animateNumbers();
-            }
-        }, { threshold: 0.3 });
-        statsObserver.observe(statsSection);
-    }
-
-    function animateNumbers() {
-        if (reducedMotion) return; // Уважаем настройки пользователя
-        const statNumbers = document.querySelectorAll('.stat-number');
-        statNumbers.forEach(stat => {
-            const targetText = stat.textContent.trim();
-            if (targetText.includes('5.0')) {
-                let current = 0.0;
-                const timer = setInterval(() => {
-                    current += 0.2;
-                    if (current >= 5.0) {
-                        stat.textContent = '5.0';
-                        clearInterval(timer);
-                    } else {
-                        stat.textContent = current.toFixed(1);
-                    }
-                }, 40);
-            } else if (targetText.includes('100%')) {
-                let current = 0;
-                const timer = setInterval(() => {
-                    current += 5;
-                    if (current >= 100) {
-                        stat.textContent = '100%';
-                        clearInterval(timer);
-                    } else {
-                        stat.textContent = current + '%';
-                    }
-                }, 35);
-            }
-        });
+    // Клавиатура смартфона может занимать часть видимой области.
+    const viewport = window.visualViewport;
+    const sheet = document.getElementById('callbackModal');
+    if (sheet && viewport) {
+        const resizeSheet = () => {
+            sheet.style.height = viewport.height + 'px';
+            sheet.style.top = viewport.offsetTop + 'px';
+        };
+        viewport.addEventListener('resize', resizeSheet);
+        viewport.addEventListener('scroll', resizeSheet);
+        resizeSheet();
     }
 
     // === 3. КНОПКА "НАВЕРХ" С ПЛАВНЫМ СКРОЛЛОМ ===
@@ -91,84 +55,100 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // === 4. МАСКА ДЛЯ ПОЛЯ ТЕЛЕФОНА ===
     const phoneInput = document.getElementById('phone');
-    if (phoneInput) {
-        phoneInput.addEventListener('input', function(e) {
-            let input = e.target.value.replace(/\D/g, '');
-            if (input.startsWith('7') || input.startsWith('8')) {
-                input = input.substring(1);
-            }
-            let formatted = '+7';
-            if (input.length > 0) {
-                formatted += ' (' + input.substring(0, 3);
-            }
-            if (input.length >= 3) {
-                formatted += ')';
-            }
-            if (input.length > 3) {
-                formatted += ' ' + input.substring(3, 6);
-            }
-            if (input.length >= 7) {
-                formatted += '-' + input.substring(6, 8);
-            }
-            if (input.length >= 9) {
-                formatted += '-' + input.substring(8, 10);
-            }
-            e.target.value = formatted;
-            clearFieldError('phone');
-        });
-
-        phoneInput.addEventListener('keydown', function(e) {
-            if (e.key === 'Backspace' && (e.target.value === '+7' || e.target.value === '+7 ')) {
-                e.target.value = '';
-            }
-        });
+    // Форматируем только полный номер, не мешая удалению и правке в середине.
+    function callbackPhone(raw) {
+        const value = raw.trim();
+        if (!/^\+?[\d()\s-]+$/.test(value)) return '';
+        let n = value.replace(/\D/g, '');
+        if (value.startsWith('+') && !/^7\d{10}$/.test(n)) return '';
+        if (/^[78]\d{10}$/.test(n)) n = n.slice(1);
+        return /^\d{10}$/.test(n) ? n.replace(/^(\d{3})(\d{3})(\d{2})(\d{2})$/, '+7 ($1) $2-$3-$4') : '';
     }
+    phoneInput?.addEventListener('input', () => clearFieldError('phone'));
+    phoneInput?.addEventListener('blur', () => {
+        const value = callbackPhone(phoneInput.value);
+        if (value) phoneInput.value = value;
+    });
 
-    // === 5. ПОИСК ПО УСЛУГАМ ===
-    const searchInput = document.querySelector('.search-input');
-    const searchButton = document.querySelector('.search-button');
-    const searchTargets = document.querySelectorAll('.block-description, .services-list li');
-
-    function performSearch() {
-        const searchTerm = (searchInput.value || '').toLowerCase().trim();
-        if (!searchTerm) return;
-
-        searchTargets.forEach(block => {
-            const text = block.textContent.toLowerCase();
-            const parent = block.closest('.block');
-            if (text.includes(searchTerm)) {
-                if (parent) {
-                    parent.style.display = 'block';
-                    const regex = new RegExp(searchTerm, 'gi');
-                    block.innerHTML = block.textContent.replace(regex, match => 
-                        `<span style="background-color: #e8f5e9; color: #1b4d3e; font-weight: 700; padding: 0 4px; border-radius: 4px;">${match}</span>`
-                    );
+    // === 5. Поиск: сначала прайс, затем описания. Исходная разметка не меняется. ===
+    const searchForm = document.querySelector('form.search-container');
+    if (searchForm) {
+        const input = searchForm.querySelector('.search-input');
+        const panel = searchForm.querySelector('#service-results');
+        const status = panel.querySelector('[role="status"]');
+        const list = panel.querySelector('.service-matches');
+        const clean = s => s.trim().replace(/\s+/g, ' ');
+        const norm = s => clean(s).toLowerCase().replace(/ё/g, 'е').replace(/(\d) (?=\d)/g, '$1');
+        const entries = [
+            ...document.querySelectorAll('.price-list .price-item'),
+            ...document.querySelectorAll('.services-list li, .block-description')
+        ].map(node => ({
+            node,
+            key: norm(node.textContent),
+            name: clean((node.querySelector('.service-name') || node).textContent),
+            price: node.querySelector('.price-amount')?.textContent.trim()
+        }));
+        function closeResults() {
+            panel.hidden = true;
+            status.textContent = '';
+            list.replaceChildren();
+        }
+        function showResults() {
+            const query = norm(input.value);
+            if (!query) return closeResults();
+            const words = query.split(' ');
+            const hits = entries.filter(row => words.every(w => row.key.includes(w)));
+            list.replaceChildren();
+            hits.forEach(row => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.textContent = row.name;
+                if (row.price) {
+                    const price = document.createElement('strong');
+                    price.textContent = row.price;
+                    button.append(' ', price);
                 }
-            } else {
-                if (parent && !parent.querySelector('.block-description, .services-list li').textContent.toLowerCase().includes(searchTerm)) {
-                    parent.style.display = 'none';
-                }
-            }
-        });
-    }
-
-    if (searchButton && searchInput) {
-        searchButton.addEventListener('click', performSearch);
-        searchInput.addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') performSearch();
-        });
-
-        searchInput.addEventListener('input', function() {
-            if (this.value === '') {
-                searchTargets.forEach(block => {
-                    const parent = block.closest('.block');
-                    if (parent) {
-                        parent.style.display = 'block';
-                        block.innerHTML = block.textContent;
-                    }
+                button.addEventListener('click', () => {
+                    closeResults();
+                    const target = row.node;
+                    target.tabIndex = -1;
+                    target.focus({preventScroll: true});
+                    target.scrollIntoView({block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
                 });
+                list.append(button);
+            });
+            panel.hidden = false;
+            panel.scrollTop = 0;
+            status.textContent = hits.length ? 'Найдено: ' + hits.length :
+                'Ничего не найдено. Попробуйте «педикюр» или «осмотр».';
+        }
+        input.addEventListener('input', showResults);
+        input.addEventListener('focus', showResults);
+        searchForm.addEventListener('submit', event => {
+            event.preventDefault();
+            showResults();
+            if (list.firstElementChild) list.firstElementChild.focus();
+            else input.focus();
+        });
+        searchForm.addEventListener('keydown', event => {
+            if (event.key === 'Escape') {
+                event.preventDefault();
+                input.value = '';
+                closeResults();
+                input.focus();
+            } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+                const down = event.key === 'ArrowDown';
+                const next = list.contains(event.target) ?
+                    (down ? event.target.nextElementSibling : event.target.previousElementSibling || input) :
+                    (down ? list.firstElementChild : list.lastElementChild);
+                if (next) { event.preventDefault(); next.focus(); }
             }
         });
+        function dismiss(event) {
+            if (!panel.hidden && !searchForm.contains(event.target)) closeResults();
+        }
+        document.addEventListener('pointerdown', dismiss);
+        document.addEventListener('focusin', dismiss);
     }
 
     // === 6. МОДАЛЬНОЕ ОКНО ОБРАТНОГО ЗВОНКА (A11Y: TRAP-FOCUS & RESTORE-FOCUS) ===
@@ -179,35 +159,42 @@ document.addEventListener('DOMContentLoaded', function() {
     const successCloseBtn = document.getElementById('successCloseBtn');
     const modalSuccessState = document.getElementById('modalSuccessState');
     let modalTriggerElement = null;
+    let callbackSession = 0;
+    let sendingCallback = false;
+    let savedOverflow = '';
 
     function getFocusableElements(container) {
         if (!container) return [];
         return Array.from(container.querySelectorAll(
             'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-        )).filter(el => el.offsetParent !== null || window.getComputedStyle(el).display !== 'none');
+        )).filter(el => el.tabIndex >= 0 && el.getClientRects().length && getComputedStyle(el).visibility === 'visible');
     }
 
     const openModal = (trigger = null) => {
+        if (!modal || modal.classList.contains('active')) return;
+        savedOverflow = document.body.style.overflow;
         modalTriggerElement = trigger || document.activeElement;
         clearFormErrors();
         if (modalSuccessState) modalSuccessState.style.display = 'none';
         if (callbackForm) {
             callbackForm.style.display = 'flex';
             callbackForm.reset();
-            if (privacyConsent) privacyConsent.checked = true;
+            if (privacyConsent) privacyConsent.checked = false;
         }
         modal.classList.add('active');
         document.body.style.overflow = 'hidden'; // Блокируем прокрутку страницы под модалкой
 
         const nameInput = document.getElementById('name');
         if (nameInput) {
-            setTimeout(() => nameInput.focus(), 100);
+            nameInput.focus();
         }
     };
 
     const closeModal = (restoreFocus = true) => {
         modal.classList.remove('active');
-        document.body.style.overflow = '';
+        callbackSession++;
+        if (sendingCallback) nameInput.readOnly = phoneInput.readOnly = privacyConsent.disabled = false;
+        document.body.style.overflow = savedOverflow;
         clearFormErrors();
         if (restoreFocus && modalTriggerElement && typeof modalTriggerElement.focus === 'function') {
             modalTriggerElement.focus();
@@ -244,7 +231,10 @@ document.addEventListener('DOMContentLoaded', function() {
             const first = focusable[0];
             const last = focusable[focusable.length - 1];
 
-            if (e.shiftKey && document.activeElement === first) {
+            if (!focusable.includes(document.activeElement)) {
+                e.preventDefault();
+                (e.shiftKey ? last : first).focus();
+            } else if (e.shiftKey && document.activeElement === first) {
                 e.preventDefault();
                 last.focus();
             } else if (!e.shiftKey && document.activeElement === last) {
@@ -262,7 +252,7 @@ document.addEventListener('DOMContentLoaded', function() {
     function setFieldError(fieldId, errorMsg) {
         const errorEl = document.getElementById(fieldId + 'Error');
         const groupEl = document.getElementById(fieldId + 'Group');
-        const inputEl = document.getElementById(fieldId);
+        const inputEl = fieldId === 'consent' ? privacyConsent : document.getElementById(fieldId);
 
         if (errorEl) {
             errorEl.textContent = errorMsg;
@@ -311,17 +301,19 @@ document.addEventListener('DOMContentLoaded', function() {
     if (callbackForm) {
         callbackForm.addEventListener('submit', async (e) => {
             e.preventDefault();
+            if (sendingCallback || !modal?.classList.contains('active') || callbackForm.style.display === 'none') return;
+            const session = callbackSession;
             clearFormErrors();
 
             const name = (nameInput ? nameInput.value : '').trim();
-            const phone = (phoneInput ? phoneInput.value : '').trim();
+            const phone = callbackPhone(phoneInput?.value || '');
             const isConsentChecked = privacyConsent ? privacyConsent.checked : false;
 
             let hasError = false;
             let firstInvalidEl = null;
 
-            if (name.length < 2) {
-                setFieldError('name', 'Пожалуйста, введите ваше имя (минимум 2 буквы)');
+            if ((name.match(/\p{L}/gu) || []).length < 2 || !/^\p{L}[\p{L}\p{M}]*(?:[ '’‐‑-]+\p{L}[\p{L}\p{M}]*)*$/u.test(name)) {
+                setFieldError('name', 'Введите имя: минимум две буквы, без цифр и спецсимволов.');
                 hasError = true;
                 if (!firstInvalidEl) firstInvalidEl = nameInput;
             }
@@ -360,6 +352,8 @@ document.addEventListener('DOMContentLoaded', function() {
             const submitButton = document.getElementById('callbackSubmitBtn') || callbackForm.querySelector('.submit-button');
             const originalBtnHtml = submitButton.innerHTML;
 
+            sendingCallback = true;
+            nameInput.readOnly = phoneInput.readOnly = privacyConsent.disabled = true;
             submitButton.disabled = true;
             submitButton.setAttribute('aria-busy', 'true');
             submitButton.innerHTML = '<span>Отправка...</span> <i class="fas fa-spinner fa-spin"></i>';
@@ -382,13 +376,14 @@ document.addEventListener('DOMContentLoaded', function() {
 
                 if (response.ok && result.success) {
                     lastSendTime = Date.now();
+                    if (session !== callbackSession) return;
                     callbackForm.reset();
                     // Показываем красивый экран успеха
                     if (modalSuccessState) {
                         callbackForm.style.display = 'none';
                         modalSuccessState.style.display = 'block';
                         if (successCloseBtn) {
-                            setTimeout(() => successCloseBtn.focus(), 100);
+                            successCloseBtn.focus();
                         }
                     } else {
                         closeModal(true);
@@ -397,7 +392,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     throw new Error(result.error || 'Server error');
                 }
             } catch (error) {
-                console.error('Ошибка отправки формы:', error);
+                if (session !== callbackSession) return;
                 if (formStatus) {
                     if (error.name === 'AbortError') {
                         formStatus.textContent = 'Превышено время ожидания ответа (15 сек). Проверьте интернет или позвоните нам: +7 (977) 807-94-09';
@@ -408,6 +403,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
             } finally {
                 window.clearTimeout(timeoutId);
+                sendingCallback = false;
+                nameInput.readOnly = phoneInput.readOnly = privacyConsent.disabled = false;
                 submitButton.disabled = false;
                 submitButton.removeAttribute('aria-busy');
                 submitButton.innerHTML = originalBtnHtml;
@@ -429,7 +426,8 @@ document.addEventListener('DOMContentLoaded', function() {
         imageModal.classList.add('active');
         document.body.style.overflow = 'hidden';
         if (lightboxCloseBtn) {
-            setTimeout(() => lightboxCloseBtn.focus(), 100);
+            imageModal.setAttribute('aria-label', modalImage.alt);
+            lightboxCloseBtn.focus({preventScroll:true});
         }
     }
 
@@ -437,7 +435,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if (!imageModal) return;
         imageModal.classList.remove('active');
         document.body.style.overflow = '';
-        if (modalImage) modalImage.src = '';
+        if (modalImage) modalImage.removeAttribute('src');
         if (lastImageTrigger && typeof lastImageTrigger.focus === 'function') {
             lastImageTrigger.focus();
         }
@@ -449,6 +447,8 @@ document.addEventListener('DOMContentLoaded', function() {
     portfolioItems.forEach(item => {
         item.setAttribute('tabindex', '0');
         item.setAttribute('role', 'button');
+        item.setAttribute('aria-haspopup','dialog');
+        item.setAttribute('aria-controls','imageModal');
         const img = item.querySelector('img');
         const altText = img ? img.alt : 'Пример работы подолога';
         item.setAttribute('aria-label', 'Увеличить фото: ' + altText);
@@ -484,7 +484,12 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape' && imageModal && imageModal.classList.contains('active')) {
+        if (!imageModal?.classList.contains('active')) return;
+        if (e.key === 'Tab') {
+            e.preventDefault();
+            lightboxCloseBtn?.focus({preventScroll:true});
+        } else if (e.key === 'Escape') {
+            e.preventDefault();
             closeLightbox();
         }
     });
