@@ -26,9 +26,8 @@
                 rest: (phase * 100).toFixed(1) + '%',
                 drift: ((i * 31 % 91) - 45) + 'px',
                 sway: (i % 2 ? -1 : 1) * (8 + depth * (slim.matches ? 11 : 24)) + 'px',
-                breeze: (3 + i * 13 % 7 * .47) + 's',
                 angle: (i * 137 % 360) + 'deg',
-                turn: (16 + i * 19 % 23) + 's'
+                turn: (i % 2 ? -1 : 1) * (150 + i * 19 % 210) + 'deg'
             };
             for (const [key, value] of Object.entries(vars)) flake.style.setProperty('--' + key, value);
             batch.appendChild(flake);
